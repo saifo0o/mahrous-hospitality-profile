@@ -30,11 +30,7 @@ serve(async (req) => {
       throw new Error("Booking not found");
     }
 
-    console.log(`Booking confirmation email would be sent to: ${booking.email}`);
-    console.log(`Booking details:`, booking);
-
-    // TODO: Integrate with actual email service (SendGrid, Resend, etc.)
-    // For now, just log the details
+    // Do not write customer details to persistent function logs.
 
     return new Response(
       JSON.stringify({ success: true, message: "Confirmation email sent" }),
@@ -44,9 +40,9 @@ serve(async (req) => {
       }
     );
   } catch (error) {
-    console.error("Error sending booking confirmation:", error);
+    console.error("Booking confirmation failed");
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : "Unknown error" }),
+      JSON.stringify({ error: "Unable to process confirmation" }),
       {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },

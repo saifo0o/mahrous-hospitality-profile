@@ -249,6 +249,22 @@ export type Database = {
         }
         Relationships: []
       }
+      internal_job_secrets: {
+        Row: {
+          job_name: string
+          secret: string
+        }
+        ComputedFields: never
+        Insert: {
+          job_name: string
+          secret?: string
+        }
+        Update: {
+          job_name?: string
+          secret?: string
+        }
+        Relationships: []
+      }
       linkedin_settings: {
         Row: {
           access_token: string | null

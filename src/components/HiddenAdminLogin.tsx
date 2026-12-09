@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,25 +20,6 @@ const HiddenAdminLogin: React.FC<HiddenAdminLoginProps> = ({ isOpen, onClose }) 
   const [loading, setLoading] = useState(false);
   const { signIn } = useAuth();
   const { language } = useLanguage();
-
-  // Pre-fill admin credentials for quick access
-  useEffect(() => {
-    if (isOpen) {
-      setEmail('admin@example.com');
-      setPassword('');
-    }
-  }, [isOpen]);
-
-  const handleQuickLogin = async (adminEmail: string, adminPassword: string) => {
-    setLoading(true);
-    const { error } = await signIn(adminEmail, adminPassword);
-    if (!error) {
-      onClose();
-      setEmail('');
-      setPassword('');
-    }
-    setLoading(false);
-  };
 
   const handleManualLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -69,42 +50,6 @@ const HiddenAdminLogin: React.FC<HiddenAdminLoginProps> = ({ isOpen, onClose }) 
         </DialogHeader>
         
         <div className="space-y-4">
-          {/* Quick Admin Login Buttons */}
-          <div className="space-y-2">
-            <Label className="text-sm font-medium">
-              {language.code === 'ar' ? 'دخول سريع:' : 'Quick Login:'}
-            </Label>
-            <div className="grid gap-2">
-              <Button
-                onClick={() => handleQuickLogin('admin@hospitality.com', 'admin123')}
-                disabled={loading}
-                className="w-full"
-                variant="outline"
-              >
-                {language.code === 'ar' ? 'مدير عام' : 'Main Admin'}
-              </Button>
-              <Button
-                onClick={() => handleQuickLogin('editor@hospitality.com', 'editor123')}
-                disabled={loading}
-                className="w-full"
-                variant="outline"
-              >
-                {language.code === 'ar' ? 'محرر' : 'Editor'}
-              </Button>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-background px-2 text-muted-foreground">
-                {language.code === 'ar' ? 'أو' : 'Or'}
-              </span>
-            </div>
-          </div>
-
           {/* Manual Login Form */}
           <form onSubmit={handleManualLogin} className="space-y-4">
             <div className="space-y-2">

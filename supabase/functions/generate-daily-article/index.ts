@@ -31,16 +31,65 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  if (req.method !== 'POST') {
+    return new Response('Method not allowed', { status: 405, headers: corsHeaders });
+  }
+
   try {
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY");
 
-    if (!LOVABLE_API_KEY || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    if (!LOVABLE_API_KEY || !SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !SUPABASE_ANON_KEY) {
       throw new Error("Missing required environment variables");
     }
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const providedCronSecret = req.headers.get('x-cron-secret');
+    const { data: scheduledJob } = await supabase
+      .from('internal_job_secrets')
+      .select('secret')
+      .eq('job_name', 'generate-daily-article')
+      .maybeSingle();
+    const authorizedSchedule = Boolean(
+      providedCronSecret && scheduledJob?.secret === providedCronSecret
+    );
+
+    if (!authorizedSchedule) {
+      const authorization = req.headers.get('authorization');
+      if (!authorization) {
+        return new Response(
+          JSON.stringify({ error: 'Sign-in required' }),
+          { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      const authenticatedClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { autoRefreshToken: false, persistSession: false },
+        global: { headers: { Authorization: authorization } },
+      });
+      const { data: { user }, error: userError } = await authenticatedClient.auth.getUser();
+
+      if (userError || !user) {
+        return new Response(
+          JSON.stringify({ error: 'Sign-in required' }),
+          { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+
+      const { data: isAdmin, error: roleError } = await authenticatedClient.rpc('has_role', {
+        _user_id: user.id,
+        _role: 'admin',
+      });
+
+      if (roleError || isAdmin !== true) {
+        return new Response(
+          JSON.stringify({ error: 'Administrator access required' }),
+          { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+    }
 
     // Select a random topic
     const topic = HOTEL_TOPICS[Math.floor(Math.random() * HOTEL_TOPICS.length)];

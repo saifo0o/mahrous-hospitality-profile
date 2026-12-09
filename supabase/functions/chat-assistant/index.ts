@@ -5,13 +5,53 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+type ChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
+
+const isChatMessage = (message: unknown): message is ChatMessage => {
+  if (
+    typeof message !== "object" ||
+    message === null ||
+    !("role" in message) ||
+    !("content" in message)
+  ) {
+    return false;
+  }
+
+  return (
+    (message.role === "user" || message.role === "assistant") &&
+    typeof message.content === "string"
+  );
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
+  if (req.method !== "POST") {
+    return new Response("Method not allowed", { status: 405, headers: corsHeaders });
+  }
+
   try {
-    const { messages } = await req.json();
+    const requestBody: unknown = await req.json();
+    if (
+      typeof requestBody !== "object" ||
+      requestBody === null ||
+      !("messages" in requestBody) ||
+      !Array.isArray(requestBody.messages) ||
+      requestBody.messages.length > 50 ||
+      !requestBody.messages.every(isChatMessage)
+    ) {
+      return new Response(
+        JSON.stringify({ error: "Invalid chat messages" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const messages = requestBody.messages.map(({ role, content }) => ({ role, content }));
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
 
     if (!LOVABLE_API_KEY) {

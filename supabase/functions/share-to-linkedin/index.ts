@@ -11,19 +11,79 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  if (req.method !== "POST") {
+    return new Response("Method not allowed", { status: 405, headers: corsHeaders });
+  }
+
   try {
-    const { postId } = await req.json();
+    const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
+    const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY");
+    const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const authorization = req.headers.get("authorization");
+
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_SERVICE_ROLE_KEY) {
+      return new Response(
+        JSON.stringify({ error: "Service temporarily unavailable" }),
+        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    if (!authorization) {
+      return new Response(
+        JSON.stringify({ error: "Sign-in required" }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const authenticatedClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { autoRefreshToken: false, persistSession: false },
+      global: { headers: { Authorization: authorization } },
+    });
+    const { data: { user }, error: userError } = await authenticatedClient.auth.getUser();
+
+    if (userError || !user) {
+      return new Response(
+        JSON.stringify({ error: "Sign-in required" }),
+        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const { data: isAdmin, error: roleError } = await authenticatedClient.rpc("has_role", {
+      _user_id: user.id,
+      _role: "admin",
+    });
+
+    if (roleError || isAdmin !== true) {
+      return new Response(
+        JSON.stringify({ error: "Administrator access required" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const requestBody: unknown = await req.json();
+    const postId =
+      typeof requestBody === "object" && requestBody !== null && "postId" in requestBody
+        ? requestBody.postId
+        : null;
+
+    if (typeof postId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(postId)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid post selection" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
 
     const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+      SUPABASE_URL,
+      SUPABASE_SERVICE_ROLE_KEY
     );
 
-    // Fetch blog post
+    // Only administrators may share an article after it is publicly published.
     const { data: post, error: postError } = await supabase
       .from("blog_posts")
-      .select("*")
+      .select("title, excerpt, slug")
       .eq("id", postId)
+      .eq("published", true)
       .single();
 
     if (postError || !post) {
@@ -33,7 +93,7 @@ serve(async (req) => {
     // Fetch LinkedIn settings
     const { data: settings, error: settingsError } = await supabase
       .from("linkedin_settings")
-      .select("*")
+      .select("access_token, expires_at, auto_share_enabled")
       .limit(1)
       .single();
 
