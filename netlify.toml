@@ -2,6 +2,14 @@
   command = "npm run build"
   publish = "dist"
 
+# Serve the dynamic (Supabase-generated) sitemap, which includes blog posts,
+# at the canonical same-domain URL. Must come before the SPA fallback.
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "https://xjyjlquttwvjgudlfbsh.supabase.co/functions/v1/sitemap"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

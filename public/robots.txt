@@ -55,5 +55,22 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
-Sitemap: https://xjyjlquttwvjgudlfbsh.supabase.co/functions/v1/sitemap
+User-agent: CCBot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: AI2Bot
+Allow: /
+
 Sitemap: https://islam-mahrous.com/sitemap.xml

@@ -77,6 +77,30 @@ const SEOHead: React.FC<SEOProps> = ({
         description: language.code === 'en'
           ? 'Connect with Islam Mahrous for hospitality consulting, speaking engagements, or executive leadership opportunities in the hotel industry.'
           : 'تواصل مع إسلام محروس للحصول على استشارات الضيافة أو المشاركة في الخطابات أو فرص القيادة التنفيذية في صناعة الفنادق.'
+      },
+      '/blog': {
+        title: language.code === 'en'
+          ? 'Blog - Hotel Management Insights | Islam Mahrous'
+          : 'المدونة | إسلام محروس',
+        description: language.code === 'en'
+          ? 'Insights from 30+ years in luxury hospitality: hotel operations, pre-openings, renovations and leadership.'
+          : 'رؤى من أكثر من 30 عاماً في الضيافة الفاخرة: عمليات الفنادق وافتتاحات ما قبل التشغيل والتجديدات والقيادة.'
+      },
+      '/consulting': {
+        title: language.code === 'en'
+          ? 'Islam Mahrous | International Executive Advisor'
+          : 'إسلام محروس | مستشار تنفيذي دولي',
+        description: language.code === 'en'
+          ? 'Hospitality consulting and advisory services: pre-opening operations, brand conversions, renovations while operating, and P&L management across MENA.'
+          : 'خدمات استشارية في الضيافة: عمليات ما قبل الافتتاح وتحويل العلامات التجارية والتجديدات أثناء التشغيل وإدارة الأرباح والخسائر في الشرق الأوسط وشمال إفريقيا.'
+      },
+      '/book-consultation': {
+        title: language.code === 'en'
+          ? 'Book a Consultation | Islam Mahrous'
+          : 'احجز استشارة | إسلام محروس',
+        description: language.code === 'en'
+          ? 'Book a private consultation with Islam Mahrous for hospitality operations, pre-opening advisory, and asset transformation.'
+          : 'احجز استشارة خاصة مع إسلام محروس لمناقشة عمليات الضيافة واستشارات ما قبل الافتتاح وتحويل الأصول الفندقية.'
       }
     };
     

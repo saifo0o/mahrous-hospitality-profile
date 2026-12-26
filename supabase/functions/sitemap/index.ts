@@ -3,6 +3,11 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.76.0';
 
 const SITE = 'https://islam-mahrous.com';
 
+// Static pages only change on content edits, so don't claim lastmod=today on
+// every request (search engines learn to ignore it). Bump this date whenever
+// static page content changes.
+const STATIC_LAST_MODIFIED = '2026-12-17';
+
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -56,11 +61,12 @@ serve(async (req) => {
 
     const staticUrls = STATIC_PAGES.map((p) => `  <url>
     <loc>${pageUrl(p.path)}</loc>
-    <lastmod>${now}</lastmod>
+    <lastmod>${STATIC_LAST_MODIFIED}</lastmod>
     <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${pageUrl(p.path)}?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ar" href="${pageUrl(p.path)}?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(p.path)}"/>
   </url>`).join('\n');
 
     const postUrls = posts.map((post) => {
@@ -72,6 +78,7 @@ serve(async (req) => {
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${SITE}/blog/${esc(post.slug)}?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ar" href="${SITE}/blog/${esc(post.slug)}?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/blog/${esc(post.slug)}"/>
   </url>`;
     }).join('\n');
 
