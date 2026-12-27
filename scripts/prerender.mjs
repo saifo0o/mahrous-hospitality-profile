@@ -1,7 +1,7 @@
 // Static prerender for public routes: writes dist/<route>.html with route-specific
 // title/meta/canonical/OG + crawlable heading/summary/nav, reusing the SPA bundle.
 // Vercel serves the static file before the SPA rewrite (cleanUrls).
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 const base='https://islam-mahrous.com';
 const routes=[
  ['/','Islam Mahrous | Global Hospitality Leader & Group Operations Director','Islam Mahrous — Group Operations Director with 30+ years leading pre-opening operations, renovations, and P&L management across Marriott, IHG & Accor in MENA.','Islam Mahrous — Global Hospitality Leader'],
@@ -35,7 +35,8 @@ for(const [path,title,desc,h1] of routes){
   const content=`<div style="min-height:100vh;background:#FDFBF7;color:#2C2C2C;font-family:Georgia,serif;padding:3rem 1.5rem;max-width:56rem;margin:0 auto"><h1>${esc(h1)}</h1><p>${esc(desc)}</p><img src="/images/islam-office.jpg" alt="Islam Mahrous, hospitality executive" width="900" height="1235" style="max-width:320px;height:auto"><nav>${nav}</nav></div>`;
   html=html.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<script type="module")/,`<div id="root">${content}</div>\n    `);
   if(crumb) html=html.replace('</head>',crumb+'</head>');
-  const file=path==='/'?'dist/index.html':`dist${path}.html`;
+  const file=path==='/'?'dist/index.html':`dist${path}/index.html`;
+  mkdirSync(file.slice(0,file.lastIndexOf('/')),{recursive:true});
   writeFileSync(file,html); console.log('prerendered',file);
 }
 // Real 404 page (Vercel serves /404.html with 404 status for unknown routes)
