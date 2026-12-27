@@ -8,7 +8,7 @@ import { Briefcase, Award, GraduationCap, Globe, Download, ArrowRight, ShieldChe
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/LanguageContext';
 import { Link } from 'react-router-dom';
-import profilePhoto from '@/assets/profile-new.jpeg';
+const profilePhoto = '/images/islam-office.jpg';
 import { Progress } from '@/components/ui/progress';
 import { 
   IconConciergeBell, 

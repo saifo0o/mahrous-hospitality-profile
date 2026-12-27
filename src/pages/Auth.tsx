@@ -14,6 +14,7 @@ import { Lock, Loader2 } from 'lucide-react';
 import PageTransition from '@/components/PageTransition';
 
 export default function Auth() {
+  useEffect(() => { const m=document.createElement('meta'); m.name='robots'; m.content='noindex, nofollow'; document.head.appendChild(m); return () => { m.remove(); }; }, []);
   const { user, signIn, signUp, loading } = useAuth();
   const { language, isRTL } = useLanguage();
   const [email, setEmail] = useState('');

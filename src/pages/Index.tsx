@@ -5,12 +5,10 @@ import Footer from '@/components/Footer';
 import HeroSection from '@/components/HeroSection';
 import StatsSection from '@/components/StatsSection';
 import ContactSection from '@/components/ContactSection';
-const AIChatAssistant = React.lazy(() => import('@/components/AIChatAssistant'));
 import ReadingProgress from '@/components/ReadingProgress';
 import DynamicLoader from '@/components/DynamicLoader';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import EnhancedLoader from '@/components/EnhancedLoader';
-import BackToTopButton from '@/components/BackToTopButton';
 import BrandLogos from '@/components/BrandLogos';
 import PageTransition from '@/components/PageTransition';
 import ConsultingTeaserBanner from '@/components/ConsultingTeaserBanner';
@@ -60,6 +58,14 @@ const Index = () => {
         <main id="main" className="flex-grow">
           <HeroSection />
           <BrandLogos />
+          <section aria-label="As featured in" className="border-y border-border/60 bg-card/60">
+            <div className="container mx-auto px-4 md:px-8 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">{language.code === 'ar' ? 'ظهر في' : 'As featured in'}</span>
+              {['Business Traveller Middle East','Egypt Today','Al-Ahram','Fleek','Hospitality Web'].map((n) => (
+                <a key={n} href="/press" className="font-playfair text-base md:text-lg text-foreground/80 hover:text-accent transition-colors">{n}</a>
+              ))}
+            </div>
+          </section>
           <StatsSection />
           
           <ErrorBoundary>
@@ -88,18 +94,11 @@ const Index = () => {
             <DynamicLoader componentPath="AwardsSection" fallback={sectionFallback} />
           </ErrorBoundary>
           
-          <ErrorBoundary>
-            <DynamicLoader componentPath="BlogSection" fallback={sectionFallback} />
-          </ErrorBoundary>
           
           <ContactSection />
         </main>
         
         <Footer />
-        <React.Suspense fallback={null}>
-          <AIChatAssistant />
-        </React.Suspense>
-        <BackToTopButton />
       </div>
     </PageTransition>
   );
