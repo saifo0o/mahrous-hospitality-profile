@@ -233,7 +233,7 @@ const BlogPostPage = () => {
 
             {post.image_url && (
               <div className="corner-frame my-8 rounded-sm overflow-hidden border border-border">
-                <img src={post.image_url} alt={post.title} className="w-full h-auto object-cover" />
+                <img src={post.image_url} alt={post.title} decoding="async" className="w-full h-auto object-cover" />
               </div>
             )}
 

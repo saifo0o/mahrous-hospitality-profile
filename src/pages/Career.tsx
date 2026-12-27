@@ -23,7 +23,7 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import primeHotelsLogo from '@/assets/logos/prime-hotels.png';
+import primeHotelsLogo from '@/assets/logos/prime-hotels.webp';
 
 type Experience = {
   position: string;

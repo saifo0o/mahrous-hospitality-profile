@@ -15,7 +15,7 @@ export default function ProjectsSection() {
     {
       title: ar ? "فندق شيراتون المنتزه" : "Sheraton Montazah Hotel",
       category: ar ? "تجديد وتطوير كلي" : "Major Renovation",
-      image: "https://res.cloudinary.com/dt6hz3295/image/upload/f_auto,q_auto/v1749613983/2025-05-31_nclbzr.webp",
+      image: "https://res.cloudinary.com/dt6hz3295/image/upload/f_auto,q_auto,c_limit,w_1000/v1749613983/2025-05-31_nclbzr.webp",
       stat: '+25% RevPAR',
       caseStudySlug: 'sheraton-montazah-renovation',
       desc: ar 
@@ -26,7 +26,7 @@ export default function ProjectsSection() {
     {
       title: ar ? "منتجع ذا في الفاخر" : "The V Luxury Resort",
       category: ar ? "إدارة ما قبل الافتتاح" : "Pre-Opening Management",
-      image: "https://res.cloudinary.com/dt6hz3295/image/upload/f_auto,q_auto/v1749613983/photo-hurghada-18_krbjex.jpg",
+      image: "https://res.cloudinary.com/dt6hz3295/image/upload/f_auto,q_auto,c_limit,w_1000/v1749613983/photo-hurghada-18_krbjex.jpg",
       stat: '90% Occupancy',
       caseStudySlug: 'v-luxury-resort-pre-opening',
       desc: ar
@@ -37,7 +37,7 @@ export default function ProjectsSection() {
     {
       title: ar ? "منتجع بورسعيد" : "Porto Said Resort",
       category: ar ? "تجديد وإعادة هيكلة" : "Asset Turnaround & Renovation",
-      image: "https://res.cloudinary.com/dt6hz3295/image/upload/f_auto,q_auto/v1749613983/377246827_sqf4sq.jpg",
+      image: "https://res.cloudinary.com/dt6hz3295/image/upload/f_auto,q_auto,c_limit,w_1000/v1749613983/377246827_sqf4sq.jpg",
       stat: '+20% F&B Revenue',
       desc: ar
         ? "منتجع بـ ١٦٨ غرفة كان يعاني من ضعف هوامش الربح التشغيلي، فقدت مشروع إعادة هيكلة بقيمة ٣.٥ مليون دولار ورفعت إيرادات المطاعم ٢٠٪."
@@ -49,7 +49,7 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="py-24 md:py-32 bg-background border-b border-border/40 relative overflow-hidden" ref={ref}>
       {/* Background decorations */}
-      <div className="absolute top-[20%] start-[-10%] w-[500px] h-[500px] bg-accent/[0.015] rounded-full blur-[140px] pointer-events-none" />
+      <div className="hidden md:block absolute top-[20%] start-[-10%] w-[500px] h-[500px] bg-accent/[0.015] rounded-full blur-[140px] pointer-events-none" />
       
       <div className="container mx-auto px-4 md:px-8">
 

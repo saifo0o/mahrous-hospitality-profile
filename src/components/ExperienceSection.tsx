@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 
-import primeHotelsLogo from '@/assets/logos/prime-hotels.png';
+import primeHotelsLogo from '@/assets/logos/prime-hotels.webp';
 import ihgLogo from '@/assets/logos/ihg.svg';
 import sheratonLogo from '@/assets/logos/sheraton.svg';
 
@@ -64,10 +64,10 @@ export default function ExperienceSection() {
   ];
 
   return (
-    <section id="experience" className="py-24 md:py-32 bg-muted/20 relative border-b border-border/40" ref={containerRef}>
+    <section id="experience" className="py-24 md:py-32 bg-muted/20 relative overflow-clip border-b border-border/40" ref={containerRef}>
       {/* Background radial highlights */}
-      <div className="absolute top-[30%] end-[-10%] w-[500px] h-[500px] bg-accent/[0.02] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[20%] start-[-10%] w-[500px] h-[500px] bg-luxury-emerald/[0.02] rounded-full blur-[140px] pointer-events-none" />
+      <div className="hidden md:block absolute top-[30%] end-[-10%] w-[500px] h-[500px] bg-accent/[0.02] rounded-full blur-[140px] pointer-events-none" />
+      <div className="hidden md:block absolute bottom-[20%] start-[-10%] w-[500px] h-[500px] bg-luxury-emerald/[0.02] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="container mx-auto px-4 md:px-8">
         

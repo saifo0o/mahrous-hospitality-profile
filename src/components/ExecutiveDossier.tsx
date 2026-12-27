@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Printer, Link2, MessageCircle, FileText, Check } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import signatureLogo from '@/assets/logos/im-signature-gold.png';
+import signatureLogo from '@/assets/logos/im-signature-gold.webp';
 import { socialLinks } from '@/lib/brandConstants';
 
 const metrics = [

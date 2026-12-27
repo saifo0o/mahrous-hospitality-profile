@@ -7,7 +7,7 @@ import ihgLogo from '@/assets/logos/ihg.svg';
 import accorLogo from '@/assets/logos/accor.svg';
 import sheratonLogo from '@/assets/logos/sheraton.svg';
 import crownePlazaLogo from '@/assets/logos/crowne-plaza.svg';
-import primeHotelsLogo from '@/assets/logos/prime-hotels.png';
+import primeHotelsLogo from '@/assets/logos/prime-hotels.webp';
 
 // ── Brand Logos ──────────────────────────────────────────────
 

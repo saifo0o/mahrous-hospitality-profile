@@ -12,10 +12,8 @@ export const MedallionSeal: React.FC<MedallionIconProps> = ({ type = 'general', 
   return (
     <div className={`relative flex items-center justify-center ${className}`}>
       {/* Outer rotating gold foil ring */}
-      <motion.div 
-        animate={{ rotate: 360 }}
-        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-        className="absolute inset-0 rounded-full border-2 border-dashed border-accent/40"
+      <div
+        className="absolute inset-0 animate-[spin_30s_linear_infinite] rounded-full border-2 border-dashed border-accent/40"
       />
       
       {/* Inner glowing badge backdrop */}

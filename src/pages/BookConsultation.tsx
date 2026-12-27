@@ -116,7 +116,7 @@ const BookConsultation = () => {
                     className="bg-card rounded-sm p-6 border border-border/40 hover:border-accent/30 transition-colors duration-300 flex flex-col justify-between"
                   >
                     <div>
-                      <div className="w-10 h-10 rounded-sm bg-accent/8 flex items-center justify-center mb-4">
+                      <div className="w-10 h-10 rounded-sm bg-accent/10 flex items-center justify-center mb-4">
                         <b.icon size={18} className="text-accent" />
                       </div>
                       <h3 className="font-bold text-foreground text-base mb-2">{b.title}</h3>
