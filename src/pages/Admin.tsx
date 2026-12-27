@@ -9,6 +9,7 @@ import PageTransition from '@/components/PageTransition';
 import { Loader2 } from 'lucide-react';
 
 export default function Admin() {
+  React.useEffect(() => { const m=document.createElement('meta'); m.name='robots'; m.content='noindex, nofollow'; document.head.appendChild(m); return () => { m.remove(); }; }, []);
   const { user, userRole, loading } = useAuth();
   const { isRTL, language } = useLanguage();
 

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '@/context/LanguageContext';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Award, Globe, GraduationCap, Building2, ShieldCheck, CheckCircle2 } from 'lucide-react';
-import profilePhoto from '@/assets/profile-new.jpeg';
+const profilePhoto = '/images/islam-office.jpg';
 
 export default function AboutSection() {
   const { t, language, isRTL } = useLanguage();

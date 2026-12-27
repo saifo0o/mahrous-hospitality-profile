@@ -7,7 +7,7 @@ import EnhancedButton from './EnhancedButton';
 import ExecutiveDossier from './ExecutiveDossier';
 import { FileText } from 'lucide-react';
 import { FloatingDecoration, GradientMesh } from './EnhancedVisualEffects';
-import heroPortrait from '@/assets/profile-new.jpeg';
+const heroPortrait = '/images/islam-office.jpg';
 
 const CharRevealText = ({ text, delay = 0.2, className }: { text: string; delay?: number; className?: string }) => {
   const isMobile = typeof window !== 'undefined' ? window.innerWidth < 768 : false;
@@ -163,6 +163,7 @@ export default function HeroSection() {
                   transition={{ delay: 1.2, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                 />
               </span>
+              <span className="sr-only">{ar ? ' — قائد ضيافة ومدير عمليات مجموعة' : ' — Hospitality Leader & Group Operations Director'}</span>
             </motion.h1>
 
             {/* Narrative hook subheadline */}
@@ -283,6 +284,8 @@ export default function HeroSection() {
 
               {/* Main Image Container — editorial cover treatment */}
               <div className="relative w-64 h-80 sm:w-72 sm:h-96 md:w-80 md:h-[420px] lg:w-[350px] lg:h-[470px] overflow-hidden shadow-gold-lg bg-card z-10 border border-foreground/10">
+                <picture>
+                  <source srcSet="/images/islam-office.webp" type="image/webp" />
                 <img
                   src={heroPortrait}
                   alt={ar ? 'إسلام محروس' : 'Islam Mahrous'}
@@ -290,9 +293,10 @@ export default function HeroSection() {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  width={825}
-                  height={1131}
+                  width={900}
+                  height={1235}
                 />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-background/35 via-transparent to-transparent pointer-events-none" />
               </div>
 

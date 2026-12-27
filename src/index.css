@@ -900,3 +900,10 @@ html.reduce-motion *::after {
   .dossier-toolbar { display: none !important; }
   .dossier-page { box-shadow: none !important; border: none !important; padding: 0 !important; }
 }
+
+/* Accessibility: bright gold #c5a059 is 2.38:1 on parchment — gold TEXT uses
+   gold-ink #96682a (4.71:1); bright gold stays for rules/icons/backgrounds. */
+.text-accent { color: var(--gold-ink); }
+.dark .text-accent { color: var(--gold-soft); }
+.hover\:text-accent:hover { color: var(--gold-ink); }
+.dark .hover\:text-accent:hover { color: var(--gold-soft); }

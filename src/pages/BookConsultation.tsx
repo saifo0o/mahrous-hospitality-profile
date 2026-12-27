@@ -100,6 +100,9 @@ const BookConsultation = () => {
                     ? 'اختر موعداً للحصول على إرشادات تشغيلية وتقييم لأداء عقارك الفندقي.' 
                     : 'Partner directly with Islam Mahrous to drive alignment, operations growth, and hospitality value.'}
                 </p>
+                <p className="mt-4 text-sm font-semibold text-accent">
+                  {ar ? 'مكالمة تعريفية 30 دقيقة · الرد خلال يومي عمل' : '30-minute introductory call · Reply within two business days'}
+                </p>
               </motion.div>
 
               {/* Benefits Cards Grid */}

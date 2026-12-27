@@ -148,6 +148,10 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   // Check localStorage for saved language or default to browser language
   const getInitialLanguage = () => {
     try {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'ar' || q === 'en') return languages[q];
+    } catch { /* ignore */ }
+    try {
       const savedLang = localStorage.getItem('language');
       if (savedLang === 'ar' || savedLang === 'en') {
         return languages[savedLang];

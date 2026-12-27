@@ -1,12 +1,151 @@
 {
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/blog/5-star-hotel-first-impressions-what-guests-really-notice",
+      "destination": "/blog/first-impressions-in-5-star-hotels-what-guests-notice",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5-star-hotel-first-impressions-what-guests-really-see",
+      "destination": "/blog/first-impressions-in-5-star-hotels-what-guests-notice",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5-star-hotel-first-impressions-what-guests-truly-notice",
+      "destination": "/blog/first-impressions-in-5-star-hotels-what-guests-notice",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5-star-first-impressions-what-guests-really-notice",
+      "destination": "/blog/first-impressions-in-5-star-hotels-what-guests-notice",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-standardize-service-quality-across-multiple-hotels",
+      "destination": "/blog/standardize-service-quality-across-multiple-hotels",
+      "permanent": true
+    },
+    {
+      "source": "/blog/standardizing-service-quality-across-multiple-hotels",
+      "destination": "/blog/standardize-service-quality-across-multiple-hotels",
+      "permanent": true
+    },
+    {
+      "source": "/blog/essential-hospitality-technology-modern-hotels-must-adopt",
+      "destination": "/blog/essential-hospitality-tech-every-modern-hotel-must-adopt",
+      "permanent": true
+    },
+    {
+      "source": "/blog/modern-hospitality-tech-essential-tools-for-every-hotel",
+      "destination": "/blog/essential-hospitality-tech-every-modern-hotel-must-adopt",
+      "permanent": true
+    },
+    {
+      "source": "/blog/essential-hospitality-technology-for-modern-hotels",
+      "destination": "/blog/essential-hospitality-tech-every-modern-hotel-must-adopt",
+      "permanent": true
+    },
+    {
+      "source": "/blog/essential-hospitality-technology-every-modern-hotel-needs",
+      "destination": "/blog/essential-hospitality-tech-every-modern-hotel-must-adopt",
+      "permanent": true
+    },
+    {
+      "source": "/blog/essential-hotel-technology-every-modern-property-needs",
+      "destination": "/blog/essential-hospitality-tech-every-modern-hotel-must-adopt",
+      "permanent": true
+    },
+    {
+      "source": "/blog/must-have-hospitality-technology-for-modern-hotels",
+      "destination": "/blog/essential-hospitality-tech-every-modern-hotel-must-adopt",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sustainability-in-luxury-hotels-what-actually-works",
+      "destination": "/blog/luxury-hotel-sustainability-what-actually-works",
+      "permanent": true
+    },
+    {
+      "source": "/blog/luxury-hotel-sustainability-what-actually-works-today",
+      "destination": "/blog/luxury-hotel-sustainability-what-actually-works",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
       "destination": "https://xjyjlquttwvjgudlfbsh.supabase.co/functions/v1/sitemap"
     },
     {
-      "source": "/(.*)",
+      "source": "/blog/:slug",
       "destination": "/index.html"
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/auth",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/profile.jpg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/og-image.jpg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ]
 }

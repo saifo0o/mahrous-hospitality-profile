@@ -34,6 +34,8 @@ export default defineConfig(() => ({
 
           // Icons — large but static, no React lifecycle hooks at init
           if (id.includes('lucide-react')) return 'vendor-icons';
+          if (id.includes('framer-motion')) return 'vendor-motion';
+          if (id.includes('recharts') || id.includes('d3-')) return 'vendor-charts';
 
           // Everything else React-dependent (react, react-dom, radix, framer,
           // recharts, cmdk, sonner, vaul, tanstack, react-day-picker, etc.)
