@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
-const heroPortraitAsset = '/images/islam-studio.jpg';
+const heroPortraitAsset = '/images/crowne-plaza-alexandria.jpg';
 
 interface VideoTestimonial {
   id: string;
