@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface EnhancedLoaderProps {
@@ -13,24 +12,10 @@ const EnhancedLoader: React.FC<EnhancedLoaderProps> = ({
   className,
   lines = 3 
 }) => {
-  const pulseVariants = {
-    pulse: {
-      opacity: [0.4, 0.8, 0.4],
-      scale: [1, 1.02, 1],
-      transition: {
-        duration: 2,
-        repeat: Infinity,
-        ease: "easeInOut"
-      }
-    }
-  };
-
   if (type === 'card') {
     return (
-      <motion.div
-        className={cn("bg-card/50 backdrop-blur-sm rounded-sm border border-border p-6 space-y-4", className)}
-        variants={pulseVariants}
-        animate="pulse"
+      <div
+        className={cn("animate-pulse bg-card/50 rounded-sm border border-border p-6 space-y-4", className)}
       >
         <div className="flex items-center space-x-4">
           <div className="bg-muted rounded-full h-12 w-12" />
@@ -42,16 +27,14 @@ const EnhancedLoader: React.FC<EnhancedLoaderProps> = ({
         {Array.from({ length: lines }).map((_, i) => (
           <div key={i} className="bg-muted h-3 rounded-sm" />
         ))}
-      </motion.div>
+      </div>
     );
   }
 
   if (type === 'image') {
     return (
-      <motion.div
-        className={cn("bg-muted rounded-sm aspect-video", className)}
-        variants={pulseVariants}
-        animate="pulse"
+      <div
+        className={cn("animate-pulse bg-muted rounded-sm aspect-video", className)}
       />
     );
   }
@@ -70,11 +53,9 @@ const EnhancedLoader: React.FC<EnhancedLoaderProps> = ({
   return (
     <div className={cn("space-y-3", className)}>
       {Array.from({ length: lines }).map((_, i) => (
-        <motion.div
+        <div
           key={i}
-          className="bg-muted h-4 rounded-sm"
-          variants={pulseVariants}
-          animate="pulse"
+          className="animate-pulse bg-muted h-4 rounded-sm"
           style={{ animationDelay: `${i * 0.1}s` }}
         />
       ))}

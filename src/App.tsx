@@ -2,7 +2,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from './components/ui/toaster';
-import { useEffect, lazy, Suspense } from 'react';
+import { useEffect, useRef, lazy, Suspense } from 'react';
 import { AnimatePresence } from 'framer-motion';
 
 import Index from './pages/Index';
@@ -38,7 +38,11 @@ const PageTracker = () => {
     trackPageView(location.pathname + location.search);
   }, [location]);
   
+  // Report real switches only, not the language the page loads in
+  const lastLanguage = useRef(language.code);
   useEffect(() => {
+    if (lastLanguage.current === language.code) return;
+    lastLanguage.current = language.code;
     trackLanguageChange(language.code);
   }, [language.code]);
   

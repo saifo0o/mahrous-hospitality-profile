@@ -23,24 +23,21 @@ export default defineConfig(() => ({
     sourcemap: false,
     rollupOptions: {
       output: {
-        entryFileNames: "[name]-[hash].js",
-        chunkFileNames: "[name]-[hash].js",
-        assetFileNames: "[name]-[hash][extname]",
+        // Hashed files live under /assets so the host can cache them forever
+        // (see the /assets header in vercel.json).
+        entryFileNames: "assets/[name]-[hash].js",
+        chunkFileNames: "assets/[name]-[hash].js",
+        assetFileNames: "assets/[name]-[hash][extname]",
         manualChunks: (id) => {
           if (!id.includes('node_modules')) return;
-
-          // Supabase — large, no React dependency, load independently
-          if (id.includes('@supabase')) return 'vendor-supabase';
-
-          // Icons — large but static, no React lifecycle hooks at init
+          // Only name chunks that every page needs. The React chunk is closed
+          // over its own dependencies, so it always initialises first. Anything
+          // else is left to Rollup, which keeps page-only libraries (Supabase,
+          // markdown, dates, tabs...) out of the first load. Do not add a
+          // catch-all "vendor" chunk here: it would ship all of it to every page.
+          if (/node_modules\/(react|react-dom|scheduler|react-router|react-router-dom|@remix-run\/router)\//.test(id)) return 'vendor-react';
           if (id.includes('lucide-react')) return 'vendor-icons';
-          if (id.includes('framer-motion')) return 'vendor-motion';
-          if (id.includes('recharts') || id.includes('d3-')) return 'vendor-charts';
-
-          // Everything else React-dependent (react, react-dom, radix, framer,
-          // recharts, cmdk, sonner, vaul, tanstack, react-day-picker, etc.)
-          // must all live in ONE chunk so React is always initialized first.
-          return 'vendor-react-ui';
+          if (/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(id)) return 'vendor-motion';
         },
       },
     },

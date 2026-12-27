@@ -1,11 +1,11 @@
 
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import HeroSection from '@/components/HeroSection';
 import StatsSection from '@/components/StatsSection';
 import ContactSection from '@/components/ContactSection';
-import ReadingProgress from '@/components/ReadingProgress';
 import DynamicLoader from '@/components/DynamicLoader';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import EnhancedLoader from '@/components/EnhancedLoader';
@@ -52,7 +52,6 @@ const Index = () => {
           description="Multi-brand hospitality executive with 30+ years of experience in pre-opening, renovations, and operational excellence across MENA. Most recently Group Operations Director at Prime Hotels (through May 2026)."
         />
         
-        <ReadingProgress />
         <Navbar />
         
         <main id="main" className="flex-grow">
@@ -62,7 +61,7 @@ const Index = () => {
             <div className="container mx-auto px-4 md:px-8 py-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center">
               <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground">{language.code === 'ar' ? 'ظهر في' : 'As featured in'}</span>
               {['Business Traveller Middle East','Egypt Today','Al-Ahram','Fleek','Hospitality Web'].map((n) => (
-                <a key={n} href="/press" className="font-playfair text-base md:text-lg text-foreground/80 hover:text-accent transition-colors">{n}</a>
+                <Link key={n} to="/press" className="font-playfair text-base md:text-lg text-foreground/80 hover:text-accent transition-colors">{n}</Link>
               ))}
             </div>
           </section>

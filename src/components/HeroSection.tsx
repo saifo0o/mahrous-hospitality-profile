@@ -4,9 +4,9 @@ import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import EnhancedButton from './EnhancedButton';
-import ExecutiveDossier from './ExecutiveDossier';
 import { FileText } from 'lucide-react';
-import { FloatingDecoration, GradientMesh } from './EnhancedVisualEffects';
+import { GradientMesh } from './EnhancedVisualEffects';
+const ExecutiveDossier = React.lazy(() => import('./ExecutiveDossier'));
 const heroPortrait = '/images/islam-office.jpg';
 
 const CharRevealText = ({ text, delay = 0.2, className }: { text: string; delay?: number; className?: string }) => {
@@ -254,7 +254,11 @@ export default function HeroSection() {
                 <ArrowRight size={14} className={isRTL ? 'rotate-180' : ''} />
               </Link>
             </motion.div>
-            <ExecutiveDossier open={dossierOpen} onClose={() => setDossierOpen(false)} />
+            {dossierOpen && (
+              <React.Suspense fallback={null}>
+                <ExecutiveDossier open onClose={() => setDossierOpen(false)} />
+              </React.Suspense>
+            )}
           </motion.div>
 
           {/* Image Column */}
@@ -274,11 +278,11 @@ export default function HeroSection() {
                 style={{ x: frameX, y: frameY }}
               />
               <motion.div
-                className="absolute -top-4 -left-4 rtl:-left-auto rtl:-right-4 w-10 h-10 border-t-2 border-l-2 rtl:border-l-0 rtl:border-r-2 border-accent pointer-events-none z-20"
+                className="absolute -top-4 -left-4 rtl:left-auto rtl:-right-4 w-10 h-10 border-t-2 border-l-2 rtl:border-l-0 rtl:border-r-2 border-accent pointer-events-none z-20"
                 style={{ x: frameX, y: frameY }}
               />
               <motion.div
-                className="absolute -bottom-4 -right-4 rtl:-right-auto rtl:-left-4 w-10 h-10 border-b-2 border-r-2 rtl:border-r-0 rtl:border-l-2 border-accent pointer-events-none z-20"
+                className="absolute -bottom-4 -right-4 rtl:right-auto rtl:-left-4 w-10 h-10 border-b-2 border-r-2 rtl:border-r-0 rtl:border-l-2 border-accent pointer-events-none z-20"
                 style={{ x: frameX, y: frameY }}
               />
 

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '@/context/LanguageContext';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Award, Globe, GraduationCap, Building2, ShieldCheck, CheckCircle2 } from 'lucide-react';
-const profilePhoto = '/images/islam-studio.jpg';
+const profilePhoto = '/images/islam-studio.webp';
 
 export default function AboutSection() {
   const { t, language, isRTL } = useLanguage();
@@ -78,6 +78,9 @@ export default function AboutSection() {
                     alt={ar ? 'إسلام محروس' : 'Islam Mahrous - Hospitality Executive'}
                     className="w-full h-full object-cover"
                     loading="lazy"
+                    decoding="async"
+                    width={900}
+                    height={1234}
                   />
                   {/* Visual mesh gradient over the image */}
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent pointer-events-none" />
@@ -180,7 +183,7 @@ export default function AboutSection() {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.4 + i * 0.1 }}
                 >
-                  <div className="w-9 h-9 rounded-sm bg-accent/8 flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-sm bg-accent/10 flex items-center justify-center">
                     {h.icon}
                   </div>
                   <span className="text-xs font-semibold text-foreground leading-relaxed">{h.label}</span>

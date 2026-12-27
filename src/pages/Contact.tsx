@@ -11,7 +11,6 @@ import { Label } from '@/components/ui/label';
 import { Mail, Phone, MapPin, Linkedin, Send, Check, Loader2, Sparkles } from 'lucide-react';
 import { useToast } from "@/components/ui/use-toast";
 import { useLanguage } from '@/context/LanguageContext';
-import { supabase } from '@/integrations/supabase/client';
 import { contactInfo, signatureQuote } from '@/lib/brandConstants';
 
 export default function Contact() {
@@ -61,6 +60,7 @@ export default function Contact() {
     setIsSubmitting(true);
     
     try {
+      const { supabase } = await import('@/integrations/supabase/client');
       const { error } = await supabase.from('contact_messages').insert({
         name: formData.name.trim(),
         email: formData.email.trim(),
@@ -287,7 +287,7 @@ export default function Contact() {
                     const itemLabel = ar ? item.labelAr : item.labelEn;
                     return (
                       <div key={i} className="flex items-start gap-4 p-5 rounded-sm bg-card border border-border/40 hover:border-accent/30 transition-all duration-300 shadow-sm">
-                        <div className="w-10 h-10 rounded-sm bg-accent/8 flex items-center justify-center flex-shrink-0">
+                        <div className="w-10 h-10 rounded-sm bg-accent/10 flex items-center justify-center flex-shrink-0">
                           <IconComponent size={16} className="text-accent" />
                         </div>
                         <div>

@@ -143,8 +143,17 @@
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
-    /* No overflow-x here — see body comment above */
+    /* No overflow-x: hidden here — see body comment above */
     position: relative;
+  }
+
+  /* `clip` creates no scroll container, so IntersectionObserver and sticky keep
+     working. Without it, one stray wide element makes phones lay the page out
+     wider than the screen and pushes the menu button out of view. */
+  @supports (overflow-x: clip) {
+    #root {
+      overflow-x: clip;
+    }
   }
 
   body {

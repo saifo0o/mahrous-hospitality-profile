@@ -6,7 +6,6 @@ import { Mail, CheckCircle, Sparkles, AlertCircle } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
 import { useLanguage } from '@/context/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { supabase } from '@/integrations/supabase/client';
 
 const NewsletterSignup: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -45,6 +44,7 @@ const NewsletterSignup: React.FC = () => {
     setValidationError('');
     
     try {
+      const { supabase } = await import('@/integrations/supabase/client');
       const { error } = await supabase
         .from('newsletter_subscribers')
         .insert({ email, status: 'active' });

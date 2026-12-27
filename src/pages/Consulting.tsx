@@ -401,7 +401,7 @@ export default function Consulting() {
 
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex items-start gap-4">
-                          <div className="w-10 h-10 rounded-sm bg-accent/8 flex items-center justify-center flex-shrink-0 mt-1">
+                          <div className="w-10 h-10 rounded-sm bg-accent/10 flex items-center justify-center flex-shrink-0 mt-1">
                             <item.icon size={18} className="text-accent" />
                           </div>
                           <div>
@@ -625,7 +625,7 @@ export default function Consulting() {
                     transition={{ delay: i * 0.1, duration: 0.6 }}
                     className="bg-card rounded-sm p-7 border border-border flex flex-col"
                   >
-                    <div className="w-11 h-11 rounded-sm bg-accent/8 flex items-center justify-center mb-5">
+                    <div className="w-11 h-11 rounded-sm bg-accent/10 flex items-center justify-center mb-5">
                       <item.icon size={20} className="text-accent" />
                     </div>
                     <span className="text-[10px] uppercase tracking-widest text-accent font-bold mb-1.5">{item.tag}</span>
@@ -728,7 +728,7 @@ export default function Consulting() {
                 viewport={{ once: true }}
                 className="max-w-3xl mx-auto flex items-start gap-4 p-6 rounded-sm bg-muted/30 border border-border/40"
               >
-                <div className="w-10 h-10 rounded-sm bg-accent/8 flex items-center justify-center flex-shrink-0">
+                <div className="w-10 h-10 rounded-sm bg-accent/10 flex items-center justify-center flex-shrink-0">
                   <Award size={18} className="text-accent" />
                 </div>
                 <div>

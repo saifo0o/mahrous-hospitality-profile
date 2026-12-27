@@ -8,7 +8,7 @@ import { Briefcase, Award, GraduationCap, Globe, Download, ArrowRight, ShieldChe
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/context/LanguageContext';
 import { Link } from 'react-router-dom';
-const profilePhoto = '/images/islam-office.jpg';
+const profilePhoto = '/images/islam-office.webp';
 import { Progress } from '@/components/ui/progress';
 import { 
   IconConciergeBell, 
@@ -175,7 +175,7 @@ export default function About() {
                     { icon: Globe, title: ar ? 'اللغات المتقنة' : 'Language Mastery', desc: ar ? 'العربية (الأم)، الإنجليزية (طليق)، الألمانية' : 'Arabic (Native), English (Fluent), German' }
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-4 p-5 rounded-sm bg-card border border-border hover:border-accent/40 transition-colors duration-300">
-                      <div className="w-10 h-10 rounded-sm bg-accent/8 flex items-center justify-center flex-shrink-0">
+                      <div className="w-10 h-10 rounded-sm bg-accent/10 flex items-center justify-center flex-shrink-0">
                         <item.icon size={18} className="text-accent" />
                       </div>
                       <div>

@@ -68,8 +68,8 @@ export default function MethodologySection() {
   return (
     <section id="method" className="py-24 md:py-32 bg-muted/20 border-y border-border/40 relative overflow-hidden" ref={ref}>
       {/* Dynamic background shapes */}
-      <div className="absolute top-[20%] start-[-10%] w-[400px] h-[400px] bg-luxury-emerald/[0.02] rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-[20%] end-[-10%] w-[400px] h-[400px] bg-accent/[0.03] rounded-full blur-[100px] pointer-events-none" />
+      <div className="hidden md:block absolute top-[20%] start-[-10%] w-[400px] h-[400px] bg-luxury-emerald/[0.02] rounded-full blur-[100px] pointer-events-none" />
+      <div className="hidden md:block absolute bottom-[20%] end-[-10%] w-[400px] h-[400px] bg-accent/[0.03] rounded-full blur-[100px] pointer-events-none" />
       
       <div className="container mx-auto px-4 md:px-8">
         

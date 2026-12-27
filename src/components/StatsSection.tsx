@@ -81,8 +81,8 @@ export default function StatsSection() {
       aria-label={ar ? 'إحصاءات الأداء والنتائج' : 'Key Performance Statistics'}
     >
       {/* Ambient lighting */}
-      <div className="absolute top-[-20%] end-[-10%] w-[500px] h-[500px] bg-accent/[0.05] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[-20%] start-[-10%] w-[500px] h-[500px] bg-luxury-emerald/[0.04] rounded-full blur-[140px] pointer-events-none" />
+      <div className="hidden md:block absolute top-[-20%] end-[-10%] w-[500px] h-[500px] bg-accent/[0.05] rounded-full blur-[140px] pointer-events-none" />
+      <div className="hidden md:block absolute bottom-[-20%] start-[-10%] w-[500px] h-[500px] bg-luxury-emerald/[0.04] rounded-full blur-[140px] pointer-events-none" />
 
       {/* Ghost watermark — giant italic word behind the band */}
       <div aria-hidden className="ghost-word bottom-[-5rem] end-[-3rem] text-[14rem] md:text-[20rem] hidden md:block">

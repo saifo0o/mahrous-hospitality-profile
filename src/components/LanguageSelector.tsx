@@ -26,13 +26,13 @@ const LanguageSelector: React.FC<LanguageSelectorProps> = ({ className }) => {
     <div className={className}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" className="flex items-center gap-2 bg-background border-border/60 hover:bg-muted transition-colors rounded-sm">
+          <Button variant="outline" aria-label={language.code === 'ar' ? 'تغيير اللغة' : 'Change language'} className="flex items-center gap-2 bg-background border-border/60 hover:bg-muted transition-colors rounded-sm">
             <Globe className="h-4 w-4 text-muted-foreground" />
             <span>{language.flag}</span>
             <span className="hidden md:inline text-sm font-medium">{language.name}</span>
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="bg-popover border-border/60 rounded-sm shadow-lg">
+        <DropdownMenuContent align="end" className="z-[80] bg-popover border-border/60 rounded-sm shadow-lg">
           <DropdownMenuItem
             key="en"
             onClick={() => handleLanguageChange('en')}

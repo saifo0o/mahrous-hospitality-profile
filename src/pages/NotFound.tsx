@@ -7,7 +7,7 @@ import { Home, Briefcase, Mail } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/context/LanguageContext';
 import PageTransition from '@/components/PageTransition';
-import signatureLogo from '@/assets/logos/im-signature-gold.png';
+import signatureLogo from '@/assets/logos/im-signature-gold.webp';
 
 export default function NotFound() {
   const location = useLocation();
