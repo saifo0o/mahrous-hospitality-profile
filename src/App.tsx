@@ -14,6 +14,7 @@ const Consulting = lazy(() => import('./pages/Consulting'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Awards = lazy(() => import('./pages/Awards'));
+const Press = lazy(() => import('./pages/Press'));
 const Contact = lazy(() => import('./pages/Contact'));
 const BookConsultation = lazy(() => import('./pages/BookConsultation'));
 const Admin = lazy(() => import('./pages/Admin'));
@@ -60,6 +61,7 @@ const AnimatedRoutes = () => {
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/awards" element={<Awards />} />
+        <Route path="/press" element={<Press />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/book-consultation" element={<BookConsultation />} />
         <Route path="/admin" element={<Admin />} />
