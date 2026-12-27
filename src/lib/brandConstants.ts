@@ -47,6 +47,7 @@ export const navigationItems: NavItem[] = [
   { labelEn: 'Consulting', labelAr: 'الاستشارات', path: '/consulting' },
   { labelEn: 'Career', labelAr: 'المسيرة', path: '/career' },
   { labelEn: 'Blog', labelAr: 'المدونة', path: '/blog' },
+  { labelEn: 'Press', labelAr: 'الصحافة', path: '/press' },
   { labelEn: 'Contact', labelAr: 'تواصل', path: '/contact' },
 ];
 

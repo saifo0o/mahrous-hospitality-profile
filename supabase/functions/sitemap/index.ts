@@ -6,7 +6,7 @@ const SITE = 'https://islam-mahrous.com';
 // Static pages only change on content edits, so don't claim lastmod=today on
 // every request (search engines learn to ignore it). Bump this date whenever
 // static page content changes.
-const STATIC_LAST_MODIFIED = '2026-12-17';
+const STATIC_LAST_MODIFIED = '2026-12-27';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -19,6 +19,7 @@ const STATIC_PAGES: Array<{ path: string; changefreq: string; priority: string }
   { path: '/career', changefreq: 'monthly', priority: '0.8' },
   { path: '/projects', changefreq: 'monthly', priority: '0.8' },
   { path: '/awards', changefreq: 'monthly', priority: '0.7' },
+  { path: '/press', changefreq: 'monthly', priority: '0.7' },
   { path: '/contact', changefreq: 'monthly', priority: '0.7' },
   { path: '/blog', changefreq: 'daily', priority: '0.8' },
   { path: '/consulting', changefreq: 'monthly', priority: '0.7' },
