@@ -15,6 +15,7 @@ export default function NotFound() {
 
   useEffect(() => {
     console.error('404 Error at path:', location.pathname);
+    const m=document.createElement('meta'); m.name='robots'; m.content='noindex'; document.head.appendChild(m); return () => { m.remove(); };
   }, [location.pathname]);
 
   const ar = language.code === 'ar';
