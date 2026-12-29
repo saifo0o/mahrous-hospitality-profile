@@ -42,6 +42,7 @@ const BlogPostPage = () => {
   const [post, setPost] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [related, setRelated] = useState<BlogPost[]>([]);
 
   useEffect(() => {
     if (!slug) return;
@@ -58,6 +59,18 @@ const BlogPostPage = () => {
         setNotFound(true);
       } else {
         setPost(data as BlogPost);
+        const { data: rel } = await supabase
+          .from('blog_posts')
+          .select('*')
+          .eq('published', true)
+          .neq('slug', slug)
+          .order('published_at', { ascending: false })
+          .limit(12);
+        const all = (rel || []) as BlogPost[];
+        setRelated([
+          ...all.filter((r) => r.category && r.category === data.category),
+          ...all.filter((r) => !r.category || r.category !== data.category),
+        ].slice(0, 3));
         await supabase
           .from('blog_posts')
           .update({ views_count: (data.views_count || 0) + 1 })
@@ -244,6 +257,29 @@ const BlogPostPage = () => {
             <div className="prose prose-lg max-w-none dark:prose-invert prose-headings:font-playfair prose-a:text-primary">
               <ReactMarkdown>{post.content}</ReactMarkdown>
             </div>
+
+            {related.length > 0 && (
+              <nav aria-label={language.code === 'ar' ? 'مقالات ذات صلة' : 'Related articles'} className="mt-12 pt-8 border-t border-border/60">
+                <h2 className="text-xl font-playfair font-normal text-foreground mb-4">
+                  {language.code === 'ar' ? 'مقالات ذات صلة' : 'Related articles'}
+                </h2>
+                <ul className="space-y-3">
+                  {related.map((r) => (
+                    <li key={r.id}>
+                      <Link to={`/blog/${r.slug}`} className="text-accent-foreground hover:underline font-medium">{r.title}</Link>
+                      {r.excerpt && <p className="text-sm text-muted-foreground line-clamp-2">{r.excerpt}</p>}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm">
+                  <Link to="/blog" className="hover:underline">{language.code === 'ar' ? 'كل مقالات المدونة' : 'All blog articles'}</Link>
+                  {' · '}
+                  <Link to="/consulting" className="hover:underline">{language.code === 'ar' ? 'خدمات الاستشارات الفندقية' : 'Hospitality consulting services'}</Link>
+                  {' · '}
+                  <Link to="/press" className="hover:underline">{language.code === 'ar' ? 'التغطية الإعلامية' : 'Press & media coverage'}</Link>
+                </p>
+              </nav>
+            )}
 
             {/* Share */}
             <div className="mt-12 pt-8 border-t border-border/60">

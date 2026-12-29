@@ -65,7 +65,7 @@ serve(async (req) => {
     <lastmod>${STATIC_LAST_MODIFIED}</lastmod>
     <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${pageUrl(p.path)}?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${pageUrl(p.path)}"/>
     <xhtml:link rel="alternate" hreflang="ar" href="${pageUrl(p.path)}?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(p.path)}"/>
   </url>`).join('\n');
@@ -77,7 +77,7 @@ serve(async (req) => {
     <lastmod>${lastmod || now}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/blog/${esc(post.slug)}?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/blog/${esc(post.slug)}"/>
     <xhtml:link rel="alternate" hreflang="ar" href="${SITE}/blog/${esc(post.slug)}?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/blog/${esc(post.slug)}"/>
   </url>`;

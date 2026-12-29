@@ -141,12 +141,7 @@ const EnhancedSEOHead: React.FC<EnhancedSEOHeadProps> = ({
         "name": "Arabic",
         "alternateName": "ar"
       }
-    ],
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": `${BASE_URL}/search?q={search_term_string}`,
-      "query-input": "required name=search_term_string"
-    }
+    ]
   });
 
   const createBreadcrumbSchema = () => {
@@ -193,7 +188,7 @@ const EnhancedSEOHead: React.FC<EnhancedSEOHeadProps> = ({
     ? 'مدير تنفيذي في مجال الضيافة مع أكثر من 30 عاماً من الخبرة متخصص في عمليات ما قبل الافتتاح والتجديدات والتميز التشغيلي.'
     : 'Hospitality Executive with over 30 years of experience specializing in pre-opening, renovations, and operational excellence.');
 
-  const currentUrl = canonicalUrl || `${BASE_URL}${location.pathname}`;
+  const currentUrl = canonicalUrl || (location.pathname === '/' ? `${BASE_URL}/` : `${BASE_URL}${location.pathname}`);
 
   return (
     <Helmet>
@@ -237,7 +232,7 @@ const EnhancedSEOHead: React.FC<EnhancedSEOHeadProps> = ({
       <meta name="twitter:creator" content="@islammahrous" />
 
       {/* Language Alternates */}
-      <link rel="alternate" hrefLang="en" href={`${currentUrl}?lang=en`} />
+      <link rel="alternate" hrefLang="en" href={currentUrl} />
       <link rel="alternate" hrefLang="ar" href={`${currentUrl}?lang=ar`} />
       <link rel="alternate" hrefLang="x-default" href={currentUrl} />
 

@@ -27,7 +27,7 @@ const preloadRe=/\s*<link rel="preload" as="image"[^>]*>/;
 const guard=p=>`<script>(function(){var l='';try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('language')||''}catch(e){}l=l||(navigator.language||'en').slice(0,2);if((location.pathname.replace(/\\/+$/,'')||'/')!=='${p}'||l==='ar')document.getElementById('root').innerHTML=${JSON.stringify(placeholder).replace(/</g,'\\u003c')}})()</script>`;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 for(const [path,title,desc,h1] of routes){
-  const url=base+(path==='/'?'':path);
+  const url=base+(path==='/'?'/':path);
   let html=shell
     .replace(/<title>[^<]*<\/title>/,`<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${esc(desc)}">`)
@@ -37,8 +37,9 @@ for(const [path,title,desc,h1] of routes){
     .replace(/<meta name="twitter:title" content="[^"]*">/,`<meta name="twitter:title" content="${esc(title)}">`)
     .replace(/<meta name="twitter:description" content="[^"]*">/,`<meta name="twitter:description" content="${esc(desc)}">`)
     .replace(/<link rel="canonical" href="[^"]*">/,`<link rel="canonical" href="${url}">`)
-    .replace(/<link rel="alternate" hreflang="en" href="[^"]*">/,`<link rel="alternate" hreflang="en" href="${url}?lang=en">`)
-    .replace(/<link rel="alternate" hreflang="ar" href="[^"]*">/,`<link rel="alternate" hreflang="ar" href="${url}?lang=ar">`);
+    .replace(/<link rel="alternate" hreflang="en" href="[^"]*">/,`<link rel="alternate" hreflang="en" href="${url}">`)
+    .replace(/<link rel="alternate" hreflang="ar" href="[^"]*">/,`<link rel="alternate" hreflang="ar" href="${url}?lang=ar">`)
+    .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*">/,`<link rel="alternate" hreflang="x-default" href="${url}">`);
   const crumb=path==='/'?'':`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:base},{'@type':'ListItem',position:2,name:h1,item:url}]})}</script>`;
   // Only these two pages show the portrait; don't download it on the others.
   const hasPortrait=path==='/'||path==='/about';
