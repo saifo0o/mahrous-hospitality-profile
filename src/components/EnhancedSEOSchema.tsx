@@ -115,11 +115,6 @@ const EnhancedSEOSchema: React.FC<SEOSchemaProps> = ({
     "name": title || "Islam Mahrous - Global Hospitality Executive",
     "description": description,
     "url": url,
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": `${url}?search={search_term_string}`,
-      "query-input": "required name=search_term_string"
-    },
     "author": {
       "@type": "Person",
       "name": "Islam Mahrous"

@@ -176,7 +176,7 @@ const SEOHead: React.FC<SEOProps> = ({
   
   // Alternate language links
   const alternateLinks = [
-    { hrefLang: 'en', href: `${BASE_URL}${currentPath}?lang=en` },
+    { hrefLang: 'en', href: `${BASE_URL}${currentPath}` },
     { hrefLang: 'ar', href: `${BASE_URL}${currentPath}?lang=ar` },
     { hrefLang: 'x-default', href: `${BASE_URL}${currentPath}` }
   ];

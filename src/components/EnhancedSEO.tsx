@@ -167,7 +167,7 @@ const EnhancedSEO: React.FC<EnhancedSEOProps> = ({
       <meta name="googlebot" content="index, follow" />
       
       {/* Language Alternates */}
-      <link rel="alternate" hrefLang="en" href={`${BASE_URL}${location.pathname}?lang=en`} />
+      <link rel="alternate" hrefLang="en" href={`${BASE_URL}${location.pathname}`} />
       <link rel="alternate" hrefLang="ar" href={`${BASE_URL}${location.pathname}?lang=ar`} />
       <link rel="alternate" hrefLang="x-default" href={`${BASE_URL}${location.pathname}`} />
 

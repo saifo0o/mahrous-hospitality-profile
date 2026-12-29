@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import PageTransition from '@/components/PageTransition';
 import { useLanguage } from '@/context/LanguageContext';
 import { Badge } from '@/components/ui/badge';
@@ -39,7 +39,6 @@ const getReadingTime = (content: string | null | undefined): number => {
 
 const Blog = () => {
   const { language } = useLanguage();
-  const navigate = useNavigate();
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
@@ -57,10 +56,6 @@ const Blog = () => {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handlePostClick = (post: BlogPost) => {
-    navigate(`/blog/${post.slug}`);
   };
 
   const categories = Array.from(new Set(posts.map(p => p.category).filter(Boolean)));
@@ -168,7 +163,6 @@ const Blog = () => {
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  onClick={() => handlePostClick(featuredPost)}
                   className="mb-12 bg-card rounded-sm border border-border/50 overflow-hidden cursor-pointer hover:border-accent/40 transition-colors duration-300 group"
                 >
                   <div className="grid md:grid-cols-2 gap-0">
@@ -182,12 +176,13 @@ const Blog = () => {
                       <div className="flex gap-2 mb-3 flex-wrap">
                         {featuredPost.category && <Badge variant="outline" className="text-xs rounded-sm border-accent/30 text-accent font-semibold">{featuredPost.category}</Badge>}
                       </div>
-                      <h2 className="text-2xl md:text-3xl font-normal font-playfair text-foreground mb-3 group-hover:text-accent transition-colors line-clamp-2">{featuredPost.title}</h2>
+                      <h2 className="text-2xl md:text-3xl font-normal font-playfair text-foreground mb-3 group-hover:text-accent transition-colors line-clamp-2"><Link to={`/blog/${featuredPost.slug}`}>{featuredPost.title}</Link></h2>
                       <p className="text-muted-foreground mb-4 line-clamp-3 font-light leading-relaxed">{featuredPost.excerpt}</p>
                       <div className="flex items-center gap-4 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1"><Calendar className="w-3 h-3" />{formatDateSafe(featuredPost.published_at || featuredPost.created_at, 'MMM dd, yyyy')}</span>
                         <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{getReadingTime(featuredPost.content)} min read</span>
                         {featuredPost.views_count && featuredPost.views_count > 0 && <span className="flex items-center gap-1"><Eye className="w-3 h-3" />{featuredPost.views_count}</span>}
+                        <Link to={`/blog/${featuredPost.slug}`} className="text-accent-foreground font-medium">{language.code === 'ar' ? 'اقرأ ←' : 'Read →'}</Link>
                       </div>
                     </div>
                   </div>
@@ -202,7 +197,6 @@ const Blog = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.03 }}
-                    onClick={() => handlePostClick(post)}
                     className="bg-card rounded-sm border border-border/50 overflow-hidden cursor-pointer hover:border-accent/40 transition-colors duration-300 group flex flex-col"
                   >
                     <div className="corner-frame relative h-48 overflow-hidden">
@@ -215,7 +209,7 @@ const Blog = () => {
                           <Badge key={tag} variant="outline" className="text-xs rounded-sm"><Tag className="w-3 h-3 me-1" />{tag}</Badge>
                         ))}
                       </div>
-                      <h3 className="font-playfair text-lg font-normal text-foreground line-clamp-2 mb-2 group-hover:text-accent transition-colors">{post.title}</h3>
+                      <h3 className="font-playfair text-lg font-normal text-foreground line-clamp-2 mb-2 group-hover:text-accent transition-colors"><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
                       <p className="text-sm text-muted-foreground line-clamp-2 flex-grow">{post.excerpt}</p>
                       <div className="flex items-center justify-between text-xs text-muted-foreground pt-4 mt-4 border-t border-border/50">
                         <div className="flex items-center gap-3">
@@ -223,7 +217,7 @@ const Blog = () => {
                           <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{getReadingTime(post.content)} min</span>
                           {post.views_count && post.views_count > 0 && <span className="flex items-center gap-1"><Eye className="w-3 h-3" />{post.views_count}</span>}
                         </div>
-                        <span className="text-accent-foreground font-medium">{language.code === 'ar' ? 'اقرأ ←' : 'Read →'}</span>
+                        <Link to={`/blog/${post.slug}`} className="text-accent-foreground font-medium">{language.code === 'ar' ? 'اقرأ ←' : 'Read →'}</Link>
                       </div>
                     </div>
                   </motion.div>

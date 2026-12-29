@@ -2,75 +2,147 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /private
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 # AI search and assistant crawlers — explicitly allowed
 User-agent: GPTBot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: Claude-User
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: Applebot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: Bingbot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: cohere-ai
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: YouBot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: CCBot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: YandexBot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: Diffbot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: MistralAI-User
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 User-agent: AI2Bot
 Allow: /
+Disallow: /search
+Disallow: /*?*trk=
+Disallow: /*?*utm_
 
 Sitemap: https://islam-mahrous.com/sitemap.xml
