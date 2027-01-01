@@ -3,15 +3,12 @@ import React from 'react';
 import { MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { motion } from 'framer-motion';
-import { trackButtonClick } from '@/utils/analytics';
 import { socialLinks } from '@/lib/brandConstants';
 
 const WhatsAppButton = () => {
   const { t, isRTL, language } = useLanguage();
   
-  const handleWhatsAppClick = () => {
-    trackButtonClick('WhatsApp');
-  };
+  // Click tracked centrally as whatsapp_click (utils/analytics.ts)
   
   return (
     <motion.div
@@ -32,7 +29,6 @@ const WhatsAppButton = () => {
         target="_blank" 
         rel="noopener noreferrer"
         className="flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white px-4 py-3 rounded-full shadow-lg transition-all duration-300 min-h-[48px]"
-        onClick={handleWhatsAppClick}
         aria-label={language.code === 'ar' ? 'تواصل عبر واتساب' : 'Contact through WhatsApp'}
       >
         <MessageCircle size={20} />
