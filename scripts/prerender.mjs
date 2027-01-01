@@ -58,3 +58,53 @@ let nf=shell.replace(/<title>[^<]*<\/title>/,'<title>Page Not Found | Islam Mahr
   .replace(preloadRe,'')
   .replace(rootRe,()=>`<div id="root"><div style="min-height:100vh;background:#FDFBF7;color:#2C2C2C;font-family:Georgia,serif;padding:3rem 1.5rem"><h1>Page not found</h1><p><a href="/">Return to islam-mahrous.com</a></p></div></div>`);
 writeFileSync('dist/404.html',nf); console.log('prerendered dist/404.html');
+
+// Blog posts: prerender dist/blog/<slug>/index.html with article-specific
+// title/meta/canonical/OG + H1 + full text + Article JSON-LD so crawlers do
+// not see the generic SPA shell (soft 404). Posts come from Supabase at build
+// time using the same public VITE_ config the client bundle uses; if the env
+// or fetch is unavailable the build still succeeds with main routes only.
+const mdToParas=md=>(md||'').split(/\n{2,}/).map(p=>p.replace(/^#{1,6}\s+/,'').replace(/[*_`>]/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').trim()).filter(Boolean);
+try{
+  const sbUrl=process.env.VITE_SUPABASE_URL, sbKey=process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if(!sbUrl||!sbKey) throw new Error('Supabase build env missing');
+  const res=await fetch(`${sbUrl}/rest/v1/blog_posts?select=title,slug,excerpt,content,image_url,category,published_at,created_at,updated_at&published=eq.true&limit=1000`,{headers:{apikey:sbKey,Authorization:`Bearer ${sbKey}`}});
+  if(!res.ok) throw new Error(`Supabase blog fetch ${res.status}`);
+  const posts=await res.json();
+  let done=0;
+  for(const post of posts){
+    if(!/^[a-z0-9][a-z0-9-]*$/.test(post.slug||'')||!post.title) continue;
+    const path=`/blog/${post.slug}`, url=base+path;
+    const title=`${post.title} | Islam Mahrous`;
+    const desc=(post.excerpt||mdToParas(post.content)[0]||post.title).replace(/\s+/g,' ').slice(0,160);
+    let html=shell
+      .replace(/<title>[^<]*<\/title>/,`<title>${esc(title)}</title>`)
+      .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${esc(desc)}">`)
+      .replace(/<meta property="og:type" content="[^"]*">/,'<meta property="og:type" content="article">')
+      .replace(/<meta property="og:title" content="[^"]*">/,`<meta property="og:title" content="${esc(title)}">`)
+      .replace(/<meta property="og:description" content="[^"]*">/,`<meta property="og:description" content="${esc(desc)}">`)
+      .replace(/<meta property="og:url" content="[^"]*">/,`<meta property="og:url" content="${url}">`)
+      .replace(/<meta name="twitter:title" content="[^"]*">/,`<meta name="twitter:title" content="${esc(title)}">`)
+      .replace(/<meta name="twitter:description" content="[^"]*">/,`<meta name="twitter:description" content="${esc(desc)}">`)
+      .replace(/<link rel="canonical" href="[^"]*">/,`<link rel="canonical" href="${url}">`)
+      .replace(/<link rel="alternate" hreflang="en" href="[^"]*">/,`<link rel="alternate" hreflang="en" href="${url}">`)
+      .replace(/<link rel="alternate" hreflang="ar" href="[^"]*">/,`<link rel="alternate" hreflang="ar" href="${url}?lang=ar">`)
+      .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*">/,`<link rel="alternate" hreflang="x-default" href="${url}">`)
+      .replace(preloadRe,'');
+    if(post.image_url){
+      html=html.replace(/<meta property="og:image" content="[^"]*">/,`<meta property="og:image" content="${esc(post.image_url)}">`)
+               .replace(/<meta name="twitter:image" content="[^"]*">/,`<meta name="twitter:image" content="${esc(post.image_url)}">`);
+    }
+    const published=post.published_at||post.created_at;
+    const article={'@context':'https://schema.org','@type':'Article',headline:post.title,description:desc,url,mainEntityOfPage:url,author:{'@type':'Person',name:'Islam Mahrous',url:base},publisher:{'@type':'Person',name:'Islam Mahrous',url:base},...(published?{datePublished:published}:{}),...(post.updated_at?{dateModified:post.updated_at}:{}),...(post.image_url?{image:post.image_url}:{}),...(post.category?{articleSection:post.category}:{})};
+    const crumb={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:base},{'@type':'ListItem',position:2,name:'Hospitality Insights',item:base+'/blog'},{'@type':'ListItem',position:3,name:post.title,item:url}]};
+    html=html.replace('</head>',`<script type="application/ld+json">${JSON.stringify(article).replace(/</g,'\\u003c')}</script><script type="application/ld+json">${JSON.stringify(crumb).replace(/</g,'\\u003c')}</script></head>`);
+    const paras=mdToParas(post.content).map(p=>`<p>${esc(p)}</p>`).join('');
+    const content=`<div style="min-height:100vh;background:#FDFBF7;color:#2C2C2C;font-family:Georgia,serif;padding:3rem 1.5rem;max-width:56rem;margin:0 auto"><h1>${esc(post.title)}</h1><p>${esc(desc)}</p>${paras}<nav>${nav}</nav></div>`;
+    html=html.replace(rootRe,()=>`<div id="root">${content}</div>\n    ${guard(path)}`);
+    const file=`dist${path}/index.html`;
+    mkdirSync(file.slice(0,file.lastIndexOf('/')),{recursive:true});
+    writeFileSync(file,html); done++;
+  }
+  console.log(`prerendered ${done} blog posts`);
+}catch(e){ console.warn('blog prerender skipped:',e.message); }

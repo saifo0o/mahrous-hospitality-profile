@@ -165,7 +165,9 @@ export default function Press() {
       '@type': 'ListItem',
       position: i + 1,
       item: {
-        '@type': item.video ? 'VideoObject' : 'Article',
+        // Article for all items: VideoObject requires thumbnailUrl/uploadDate,
+        // which the external TV interviews do not reliably provide.
+        '@type': 'Article',
         headline: item.title,
         url: item.url,
         publisher: { '@type': 'Organization', name: item.outlet },
